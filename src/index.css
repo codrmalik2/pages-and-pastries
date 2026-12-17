@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body {
+    @apply bg-cream text-cocoa font-body antialiased;
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(252, 231, 243, 0.7), transparent 35%),
+      radial-gradient(circle at 90% 40%, rgba(209, 250, 229, 0.7), transparent 35%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+}
+
+@layer components {
+  .pill-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-cocoa px-6 py-3 text-sm font-bold transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-4 focus-visible:ring-pink-300;
+  }
+  .card {
+    @apply rounded-3xl border-2 border-cocoa/80 bg-white/80 shadow-soft;
+  }
+  .field {
+    @apply w-full rounded-2xl border-2 border-cocoa/30 bg-cream px-4 py-3 text-sm outline-none transition focus:border-cocoa focus:ring-4 focus:ring-pink-200;
+  }
+}
+
+.preserve-3d { transform-style: preserve-3d; }
+.perspective { perspective: 1000px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
